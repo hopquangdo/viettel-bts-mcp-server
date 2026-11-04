@@ -67,6 +67,7 @@ public class VuongMacTools implements McpToolGroup {
         Dùng khi: liệt kê vướng mắc đang mở của hợp đồng X; trạm X đang vướng gì; vướng mắc do cán bộ X xử lý; trạm nào thiếu nhân lực xử lý vướng mắc
         Trả về: mã, giai đoạn, loại, mô tả, trạng thái, hợp đồng, khu vực, tỉnh, nhà thầu, người xử lý; có phân trang.
         Lưu ý: hỏi vướng mắc / trạm thiếu nhân lực xử lý thì truyền thieuNhanLuc=nha_thau.
+        Không dùng khi: chỉ cần số tổng hợp -> vuongmac_tong_quan; quá hạn toàn hệ thống -> vuongmac_qua_han; xếp hạng -> vuongmac_xep_hang.
         """)
     public VuongMacTimKiemResponse vuongMacTimKiem(
         @ToolParam(description = "Chữ cần tìm trong mã hoặc nội dung mô tả vướng mắc (không dùng cho tên trạm, hợp đồng, nhà thầu, địa bàn -- đã có tham số riêng)", required = false) String moTaChua,
@@ -96,6 +97,7 @@ public class VuongMacTools implements McpToolGroup {
         Dùng khi: hợp đồng nào nhiều vướng mắc nhất; khu vực nào nhiều vướng mắc nhất; top hợp đồng vướng mắc đang mở
         Trả về: 1 bảng theo chiều chọn bằng tham số theo (hop_dong hoặc khu_vuc).
         Lưu ý: lọc 1 đối tượng cụ thể thì trả ghiChu thay cho bảng.
+        Không dùng khi: danh sách từng vướng mắc -> vuongmac_tim_kiem; số tổng hợp -> vuongmac_tong_quan.
         """)
     public VuongMacXepHangResponse vuongMacXepHang(
         @ToolParam(description = ToolParamDescriptions.DOI_TUONG, required = false) String doiTuong,

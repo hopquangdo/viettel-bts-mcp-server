@@ -48,6 +48,7 @@ public class VolumeTools implements McpToolGroup {
             Chi tiết ngân sách một hợp đồng theo nhóm và hạng mục
             Dùng khi: hợp đồng X đã dùng bao nhiêu phần trăm ngân sách; ngân sách hợp đồng X phân rã theo hạng mục; hợp đồng X vượt ngân sách chưa
             Trả về: giá trị HĐ, thành tiền thi công, chênh lệch, tỷ lệ sử dụng, trạng thái, phân rã theo nhóm và hạng mục.
+            Không dùng khi: tổng quan ngân sách nhiều hợp đồng -> volume_tong_quan; chia theo khu vực -> volume_theo_khu_vuc.
             """)
     public NganHoChiTietHopDongToolDto volumeChiTietHopDong(
             @ToolParam(description = ToolParamDescriptions.HOP_DONG) String hopDong,
@@ -59,6 +60,7 @@ public class VolumeTools implements McpToolGroup {
             Chi tiết ngân sách một hợp đồng theo khu vực, tỉnh
             Dùng khi: hợp đồng X lệch ngân sách ở khu vực nào; tỉnh nào thiếu hay thừa ngân sách trong hợp đồng X
             Trả về: thẻ khu vực (giá trị, thành tiền, chênh lệch, số trạm thiếu/thừa) và cảnh báo tỉnh thiếu/thừa kèm mã trạm.
+            Không dùng khi: chi tiết theo nhóm, hạng mục -> volume_chi_tiet_hop_dong; tổng quan nhiều hợp đồng -> volume_tong_quan.
             """)
     public NganHoKhuVucToolDto volumeTheoKhuVuc(
             @ToolParam(description = ToolParamDescriptions.HOP_DONG) String hopDong,
@@ -71,6 +73,7 @@ public class VolumeTools implements McpToolGroup {
             Dùng khi: trạm nào sản lượng bất thường; trạm nào vượt ngưỡng hợp đồng; bao nhiêu trạm vượt ngưỡng
             Trả về: mã trạm, hợp đồng, khu vực, sản lượng, giá trị bình quân (giá trị HĐ / số trạm), hệ số, ngưỡng, tỷ lệ so với bình quân, đã quyết toán, đã kiểm tra; có phân trang.
             Lưu ý: khớp ticker "Trạm sản lượng bất thường (vượt ngưỡng HĐ)" trên Dashboard. Xếp theo tỷ lệ so với bình quân giảm dần; totalItems là tổng số trạm vượt ngưỡng.
+            Không dùng khi: tổng quan ngân sách -> volume_tong_quan; trạm sản lượng bất thường so với hợp đồng -> doituongton_san_luong_bat_thuong.
             """)
     public NganHoTramVuotNguongResponse volumeTramVuotNguong(
             @ToolParam(description = ToolParamDescriptions.HOP_DONG, required = false) String hopDong,
@@ -86,6 +89,7 @@ public class VolumeTools implements McpToolGroup {
             Danh sách hợp đồng theo trạng thái ngân sách thiếu, thừa, cân bằng, cảnh báo hoặc quyết toán
             Dùng khi: hợp đồng nào thiếu ngân sách; hợp đồng nào thừa ngân sách; hợp đồng nào đang cảnh báo ngân sách
             Trả về: giá trị HĐ, sản lượng thực tế, số trạm, chênh lệch %, trạng thái; có phân trang.
+            Không dùng khi: chi tiết một hợp đồng -> volume_chi_tiet_hop_dong; tổng quan -> volume_tong_quan.
             """)
     public NganHoDanhSachHopDongResponse volumeDanhSachHopDong(
             @ToolParam(description = STATUS_FILTER, required = false) String statusFilter,

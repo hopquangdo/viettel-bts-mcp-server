@@ -103,6 +103,7 @@ public class DoiTuongTonTools implements McpToolGroup {
             Dùng khi: khu vực nào tồn nhiều nhất; top khu vực tồn chờ quyết toán; khu vực nào giá trị tồn cao nhất
             Trả về: mỗi khu vực: số đối tượng tồn chờ quyết toán, giá trị tồn.
             Lưu ý: lọc theo 1 đối tượng cụ thể (mã trạm/tuyến) thì không có bảng xếp hạng.
+            Không dùng khi: danh sách từng trạm tồn -> doituongton_danh_sach; số tổng hợp theo tuổi tồn, lý do tồn -> doituongton_tong_quan.
             """)
     public TramTonXepHangKhuVucResponse doiTuongTonXepHangKhuVuc(
             @ToolParam(description = ToolParamDescriptions.DOI_TUONG, required = false) String doiTuong,
@@ -118,6 +119,7 @@ public class DoiTuongTonTools implements McpToolGroup {
             Danh sách đối tượng tồn thiếu nhiều điều kiện quyết toán
             Dùng khi: trạm nào khó quyết toán; đối tượng thiếu từ 2 điều kiện quyết toán; trạm vừa chưa đủ pháp lý vừa đang vướng mắc
             Trả về: tối đa 20 đối tượng thiếu từ 2 điều kiện trở lên (chưa đủ pháp lý, đang vướng mắc, chưa có sản lượng hiệu lực).
+            Không dùng khi: chỉ cần số đếm theo điều kiện -> doituongton_tong_quan; danh sách trạm tồn theo tab -> doituongton_danh_sach.
             """)
     public TramTonThieuDieuKienResponse doiTuongTonThieuDieuKien(
             @ToolParam(description = ToolParamDescriptions.DOI_TUONG, required = false) String doiTuong,

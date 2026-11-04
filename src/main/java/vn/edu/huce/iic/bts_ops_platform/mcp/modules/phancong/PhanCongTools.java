@@ -69,6 +69,7 @@ public class PhanCongTools implements McpToolGroup {
             Danh sách phân công đang hoạt động theo cán bộ hoặc tài khoản nhà thầu
             Dùng khi: cán bộ X đang được giao việc gì; tài khoản X đang phụ trách đối tượng nào; việc của tôi
             Trả về: các phân công đang hoạt động; có phân trang.
+            Không dùng khi: trạm X giao cho ai -> phancong_danh_sach; số tổng hợp -> phancong_tong_quan.
             """)
     public PhanCongTheoCanBoResponse phanCongTheoCanBo(
             @ToolParam(description = CAN_BO) String canBo,
@@ -83,6 +84,7 @@ public class PhanCongTools implements McpToolGroup {
             Danh sách đối tượng chưa phân công nhà thầu theo hợp đồng, khu vực, tỉnh
             Dùng khi: trạm nào chưa giao nhà thầu; việc nào còn chưa phân công; đối tượng chưa có ai nhận
             Trả về: đối tượng, hợp đồng, khu vực, tỉnh; có phân trang.
+            Không dùng khi: danh sách đã phân công -> phancong_danh_sach; trạm thiếu biên bản khảo sát -> bienban_thieu_khao_sat.
             """)
     public PhanCongChuaPhanCongResponse phanCongChuaPhanCong(
             @ToolParam(description = ToolParamDescriptions.HOP_DONG, required = false) String hopDong,
@@ -100,6 +102,7 @@ public class PhanCongTools implements McpToolGroup {
             Dùng khi: tỷ lệ hủy trạm bao nhiêu; cán bộ nào hủy trạm vượt ngưỡng; khu vực nào hủy trạm nhiều
             Trả về: tỷ lệ trạm bị hủy theo nhà thầu/cán bộ (theo=nha_thau) hoặc theo khu vực (theo=khu_vuc), so với ngưỡng cảnh báo (mặc định 15%).
             Lưu ý: khớp cảnh báo "Tỷ lệ hủy trạm vượt ngưỡng — theo cán bộ / theo khu vực" trên Dashboard; hỏi ai vượt ngưỡng thì truyền chiVuotNguong=true.
+            Không dùng khi: danh sách trạm hủy cụ thể -> phancong_danh_sach; xếp hạng nhà thầu theo số trạm phụ trách -> phancong_xep_hang_nha_thau.
             """)
     public PhanCongTyLeHuyResponse phanCongTyLeHuyTram(
             @ToolParam(description = "Nhóm theo: nha_thau (nhà thầu/cán bộ được giao, mặc định) hoặc khu_vuc", required = false) String theo,
